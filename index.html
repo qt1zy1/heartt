@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя</title>
+<style>
+  body { background: #191423; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; margin: 0; }
+  img { max-width: 300px; width: 100%; border-radius: 16px; margin-bottom: 20px; }
+  pre { background: #241d33; padding: 15px; border-radius: 12px; text-align: left; overflow-x: auto; font-size: 12px; max-width: 600px; margin: 0 auto; color: #ff91a0; }
+</style>
+</head>
+<body>
+  <img src="heart_D_smooth.gif" alt="Heart">
+  <pre><code>import os
+from PIL import Image
+
+COLORS = {
+    ".": (25, 20, 35),
+    "R": (235, 50, 70),
+    "L": (255, 145, 160),
+    "D": (144, 0, 32),
+    "W": (255, 255, 255),
+    "*": (255, 220, 120),
+}
+import os
+from PIL import Image
+
+COLORS = {
+    ".": (25, 20, 35),
+    "R": (235, 50, 70),
+    "L": (255, 145, 160),
+    "D": (144, 0, 32),
+    "W": (255, 255, 255),
+    "*": (255, 220, 120),
+}
+
+FRAME_1 = [
+    "................................",
+    "................................",
+    "................................",
+    "......RRRRRR........RRRRRR......",
+    "....RRRRRRRRRR....RRRRRRRRRR....",
+    "...RRRLLLLRRRRR..RRRRRRRRRRRD...",
+    "..RRRLLLLRRRRRRRRRRRRRRRRRRRRD..",
+    "..RRLLLRRRRRRRRRRRRRRRRRRRRRRD..",
+    ".RRLLRRRRRRRRWWWWWWWRRRRRRRRRRD.",
+    ".RRLRRRRRRRRRWWWWWWWWWRRRRRRRRD.",
+    ".RRRRRRRRRRRRWWWRRRWWWWRRRRRRRD.",
+    ".RRRRRRRRRRRRWWWRRRRWWWRRRRRRRD.",
+    ".RRRRRRRRRRRRWWWRRRRWWWRRRRRRRD.",
+    "..RRRRRRRRRRRWWWRRRRWWWRRRRRRD..",
+    "..RRRRRRRRRRRWWWRRRRWWWRRRRRRD..",
+    "...RRRRRRRRRRWWWRRRWWWWRRRRRD...",
+    "....RRRRRRRRRWWWWWWWWWRRRRRD....",
+    ".....RRRRRRRRWWWWWWWRRRRRRD.....",
+    "......RRRRRRRRRRRRRRRRRRRD......",
+    ".......RRRRRRRRRRRRRRRRRD.......",
+    "........RRRRRRRRRRRRRRRD........",
+    ".........RRRRRRRRRRRRRD.........",
+    "..........RRRRRRRRRRRD..........",
+    "...........RRRRRRRRRD...........",
+    "............RRRRRRRD............",
+    ".............RRRRRD.............",
+    "..............RRRD..............",
+    "...............RD...............",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+]
+
+FRAME_2 = [
+    "................................",
+    "................................",
+    ".....RRRRRRRR......RRRRRRRR.....",
+    "...RRRRRRRRRRRR..RRRRRRRRRRRR...",
+    "..RRRLLLLRRRRRRRRRRRRRRRRRRRRD..",
+    ".RRRLLLLRRRRRRRRRRRRRRRRRRRRRRD.",
+    ".RRLLLRRRRRRRRRRRRRRRRRRRRRRRRD.",
+    "RRLLRRRRRRRRRWWWWWWWRRRRRRRRRRRD",
+    "RRLRRRRRRRRRRWWWWWWWWWRRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRWWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    ".RRRRRRRRRRRRWWWRRRRWWWRRRRRRRD.",
+    ".RRRRRRRRRRRRWWWRRRWWWWRRRRRRRD.",
+    "..RRRRRRRRRRRWWWWWWWWWRRRRRRRD..",
+    "...RRRRRRRRRRWWWWWWWRRRRRRRRD...",
+    "....RRRRRRRRRRRRRRRRRRRRRRRD....",
+    ".....RRRRRRRRRRRRRRRRRRRRRD.....",
+    "......RRRRRRRRRRRRRRRRRRRD......",
+    ".......RRRRRRRRRRRRRRRRRD.......",
+    "...*....RRRRRRRRRRRRRRRD....*...",
+    ".........RRRRRRRRRRRRRD.........",
+    "..........RRRRRRRRRRRD..........",
+    "...........RRRRRRRRRD...........",
+    "............RRRRRRRD............",
+    ".............RRRRRD.............",
+    "..............RRRD..............",
+    "...............RD...............",
+    "................................",
+    "................................",
+    "................................",
+]
+
+FRAME_3 = [
+    "................................",
+    "....RRRRRRRRRR....RRRRRRRRRR....",
+    "..RRRRRRRRRRRRRRRRRRRRRRRRRRRR..",
+    ".RRRLLLLRRRRRRRRRRRRRRRRRRRRRRD.",
+    ".RRLLLRRRRRRRRRRRRRRRRRRRRRRRRD.",
+    "RRLLRRRRRRRRRRRRRRRRRRRRRRRRRRRD",
+    "RRLRRRRRRRRRRWWWWWWWRRRRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWWWWWWWRRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRWWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    "RRRRRRRRRRRRRWWWRRRRWWWRRRRRRRRD",
+    ".RRRRRRRRRRRRWWWRRRWWWWRRRRRRRD.",
+    ".RRRRRRRRRRRRWWWWWWWWWRRRRRRRRD.",
+    "..RRRRRRRRRRRWWWWWWWRRRRRRRRRD..",
+    "...RRRRRRRRRRRRRRRRRRRRRRRRRD...",
+    "....RRRRRRRRRRRRRRRRRRRRRRRD....",
+    "..*..RRRRRRRRRRRRRRRRRRRRRD..*..",
+    "......RRRRRRRRRRRRRRRRRRRD......",
+    ".......RRRRRRRRRRRRRRRRRD.......",
+    "........RRRRRRRRRRRRRRRD........",
+    ".........RRRRRRRRRRRRRD.........",
+    "..........RRRRRRRRRRRD..........",
+    "...........RRRRRRRRRD...........",
+    "............RRRRRRRD............",
+    ".............RRRRRD.............",
+    "..............RRRD..............",
+    "...............RD...............",
+    "................................",
+    "................................",
+    "................................",
+]
+
+
+def create_frame(grid, scale=30):
+    height = len(grid)
+    width = len(grid[0])
+    img = Image.new("RGB", (width, height))
+
+    for y, row in enumerate(grid):
+        for x, symbol in enumerate(row):
+            img.putpixel((x, y), COLORS[symbol])
+
+    return img.resize((width * scale, height * scale), Image.Resampling.NEAREST)
+
+
+frames = [
+    create_frame(FRAME_1),
+    create_frame(FRAME_2),
+    create_frame(FRAME_3),
+    create_frame(FRAME_2),
+    create_frame(FRAME_1),
+]
+
+frames[0].save(
+    "heart_D_smooth.gif",
+    save_all=True,
+    append_images=frames[1:],
+    duration=[300, 120, 180, 120, 400],
+    loop=0
+)
+
+os.startfile("heart_D_smooth.gif")
+</code></pre>
+</body>
+</html>
